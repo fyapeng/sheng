@@ -4,9 +4,7 @@ date: "2025-04-05"
 target: "healthecon"
 themes: ["病痛", "生活"]
 source_url: "https://mp.weixin.qq.com/s/Uk5AZPx1eBvAGzwkBLipwQ"
-summary: "介绍 Michael Grossman 健康人力资本模型：健康既是消费品也是投资品，并梳理后续半个世纪的理论扩展。"
 ---
-
 **![](/article-assets/wx-21dc313c677f.png)
 
   ◉▦◆

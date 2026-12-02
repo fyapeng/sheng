@@ -4,9 +4,7 @@ date: "2026-03-28"
 target: "reading-notes"
 themes: ["生活"]
 source_url: "https://mp.weixin.qq.com/s/0yaR81PhDm4OSKHJaqChig"
-summary: "重读鲁迅 1923 年讲演：醒来后无路可走时，真正决定自由与尊严的往往是经济独立与谋生手艺。"
 ---
-
 ![](/article-assets/wx-99ffe58ab026.png)
 
 娜拉走后怎样

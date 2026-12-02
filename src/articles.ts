@@ -41,25 +41,25 @@ const META: Array<{ slug: string; title: string; date: string; summary: string }
     "slug": "2026-03-28-luxun-after-nora-leaves",
     "title": "鲁迅：娜拉走后怎样",
     "date": "2026-03-28",
-    "summary": "重读鲁迅 1923 年讲演：醒来后无路可走时，真正决定自由与尊严的往往是经济独立与谋生手艺。"
+    "summary": "鲁迅：娜拉走后怎样"
   },
   {
     "slug": "2025-04-05-grossman-health-capital",
     "title": "Grossman 健康需求人力资本模型及其后续演进",
     "date": "2025-04-05",
-    "summary": "介绍 Michael Grossman 健康人力资本模型：健康既是消费品也是投资品，并梳理后续半个世纪的理论扩展。"
+    "summary": "Grossman 健康需求人力资本模型及其后续演进"
   },
   {
     "slug": "2025-02-05-beyond-the-ivory-tower",
     "title": "不做书斋里的酸秀才",
     "date": "2025-02-05",
-    "summary": "提醒自己不做一个只活在文献缝隙里的书斋学者，保持走近真实医院、街巷与日常生活的提问锐气。"
+    "summary": "不做书斋里的酸秀才"
   },
   {
     "slug": "2023-08-21-film-notes-01",
     "title": "观影随笔：《八角笼中》《热烈》《孤注一掷》《碟中谍 7》",
     "date": "2023-08-21",
-    "summary": "四部电影的短小观后感，记录彼时对普通人处境、叙事节奏与现实张力的零散观察。"
+    "summary": "观影随笔：《八角笼中》《热烈》《孤注一掷》《碟中谍 7》"
   },
   {
     "slug": "2026-11-28-what-is-health-economics-intro",
