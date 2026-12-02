@@ -94,6 +94,4 @@ source_url: "https://mp.weixin.qq.com/s/0yaR81PhDm4OSKHJaqChig"
 
 觉醒已成生意
 
-娜拉们对着虚掩的门表演出走  
-
-![](/article-assets/wx-bec3c4a6bfe7.gif)
+娜拉们对着虚掩的门表演出走
