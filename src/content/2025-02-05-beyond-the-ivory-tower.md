@@ -4,7 +4,9 @@ date: "2025-02-05"
 target: "reading-notes"
 themes: ["生活"]
 source_url: "https://mp.weixin.qq.com/s/tNJzlpBT_ZrhN-oWOAs4cQ"
+summary: "提醒自己不做一个只活在文献缝隙里的书斋学者，保持走近真实医院、街巷与日常生活的提问锐气。"
 ---
+
 **![](/article-assets/wx-21dc313c677f.png)
 
   ▼◆■
