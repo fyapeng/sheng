@@ -5,9 +5,7 @@ target: "healthecon"
 themes: ["病痛", "生活"]
 source_url: "https://mp.weixin.qq.com/s/Uk5AZPx1eBvAGzwkBLipwQ"
 ---
-**![](/article-assets/wx-21dc313c677f.png)
-
-  ◉▦◆
+◉▦◆
 
 ### 文章概览
 
@@ -35,8 +33,6 @@ Zweifel(2012)基于Zweifel & Breyer(1997) 对MGM提出3点批评：（1）固定
     
 -   • Peter Zweifel, “The Grossman Model after 40 Years: Response to Robert Kaestner,” The European Journal of Health Economics, vol. 14, no. 2 (January 2013), pp. 361-362.
     
-
-![](/article-assets/wx-f123f3b98b57.png)
 
 # MGM 及之后
 

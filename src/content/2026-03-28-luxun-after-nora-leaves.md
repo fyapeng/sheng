@@ -5,8 +5,6 @@ target: "reading-notes"
 themes: ["生活"]
 source_url: "https://mp.weixin.qq.com/s/0yaR81PhDm4OSKHJaqChig"
 ---
-![](/article-assets/wx-99ffe58ab026.png)
-
 娜拉走后怎样
 
 鲁迅 · 一九二三年十二月二十六日
