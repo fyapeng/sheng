@@ -10,13 +10,19 @@ import './magazine.css';
 
 const baseUrl = (key: string) => 'https://' + key + '.sencium.org/';
 const hallUrl = (key: string, path = '') => (key === issue.key ? '/' : baseUrl(key)) + path;
-const topics = [
+const HALL_TITLES: Record<string, string> = {
+  sheng: '申椿 · 生 · Sencium Living',
+  lao: '申椿 · 老 · Sencium Aging',
+  bing: '申椿 · 病 · Sencium Illness',
+  si: '申椿 · 死 · Sencium Mortality',
+};
+const topics: Array<{ key: string; title: string; path: string; externalUrl?: string }> = [
   { key: 'lao', title: '阿尔茨海默与照护', path: 'topics' },
   { key: 'bing', title: '人体系统疾病图谱', path: 'topics' },
-  { key: 'bing', title: '医学资料查询', path: 'manual' },
+  { key: 'bing', title: '申椿诊疗手册 · Sencium Medical Manual', path: 'manual', externalUrl: 'https://med.sencium.org/' },
   { key: 'si', title: '死亡教育四堂课', path: 'topics' },
 ];
-const entries = hallIndex.flatMap(hall => [
+const entries: Array<{ key: string; title: string; path: string; words: string; char: string; name: string; externalUrl?: string }> = hallIndex.flatMap(hall => [
   { key: hall.key, title: hall.feature, path: '#feature', words: hall.keywords.slice(0, 4).join(' ') },
   { key: hall.key, title: hall.reading, path: '#reading', words: hall.keywords[4] },
   ...topics.filter(topic => topic.key === hall.key).map(topic => ({ ...topic, words: '' })),
@@ -55,7 +61,7 @@ function Header() {
     <dialog className="index-dialog" ref={dialog} aria-labelledby="search-label" onClick={e => { if (e.target === dialog.current) dialog.current?.close(); }}>
       <div className="index-inside"><div className="index-head"><h2 id="search-label">四厅目录</h2><button onClick={() => dialog.current?.close()} aria-label="关闭目录"><X /></button></div>
       <label className="index-input"><Search size={18} /><input type="search" aria-label="搜索四厅选题" placeholder="搜作品、作者或选题" value={query} onChange={e => setQuery(e.target.value)} /></label>
-      <ul>{results.map(row => <li key={row.key + row.path}><a href={hallUrl(row.key,row.path)} onClick={() => dialog.current?.close()}><span>{row.char}</span><strong>{row.title}</strong><ArrowRight size={15}/></a></li>)}</ul>
+      <ul>{results.map(row => <li key={row.key + row.path}><a href={row.externalUrl ?? hallUrl(row.key, row.path)} onClick={() => dialog.current?.close()}><span>{row.char}</span><strong>{row.title}</strong><ArrowRight size={15}/></a></li>)}</ul>
       {!results.length && <p role="status">四厅里还没有这个选题。</p>}</div>
     </dialog>
   </>;
@@ -98,8 +104,8 @@ function Home() {
       </div>
       <div className="reading-copy"><h2 id="reading-title">{issue.readingTitle}</h2>{issue.reading.map(p => <p key={p}>{p}</p>)}<a className="source-link" href={issue.readUrl}>{issue.readLabel}<ArrowUpRight size={15}/></a></div>
     </section>
-    {extras.length > 0 && <nav className="hall-extra" aria-label="常设专题"><span className="section-label">常设专题</span>{extras.map(t => <a key={t.path} href={'/' + t.path}>{t.title}<ArrowRight size={15}/></a>)}</nav>}
-    <footer className="next-hall"><span>申椿 · 生老病死</span><a href={hallUrl(next.key)}>翻到{next.char}厅 <ArrowRight size={16}/></a></footer>
+    {extras.length > 0 && <nav className="hall-extra" aria-label="常设专题"><span className="section-label">常设专题</span>{extras.map(t => <a key={t.path} href={t.externalUrl ?? '/' + t.path}>{t.title}{t.externalUrl ? <ArrowUpRight size={15}/> : <ArrowRight size={15}/>}</a>)}</nav>}
+    <footer className="next-hall"><span>{HALL_TITLES[issue.key]}</span><a href={hallUrl(next.key)}>翻到{next.char}厅 <ArrowRight size={16}/></a></footer>
     <dialog ref={zoom} className="image-dialog" aria-label={issue.work + '全图'} onClick={e => { if(e.target === zoom.current) zoom.current?.close(); }}>
       <button className="close-image" aria-label="关闭全图" onClick={() => zoom.current?.close()}><X size={21}/></button>
       <img src={'/images/' + issue.image + '.webp'} alt={issue.alt}/><p>{issue.work} · {issue.medium} · {issue.collection}</p>
@@ -123,6 +129,9 @@ function LegacyArticle() {
 
 function Pages() {
   const {pathname, hash} = useLocation();
+  useEffect(() => {
+    document.title = HALL_TITLES[issue.key] ?? `申椿 · ${issue.char}`;
+  }, [pathname]);
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [pathname, hash]);
