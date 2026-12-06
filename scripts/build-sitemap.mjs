@@ -18,7 +18,7 @@ const home = await read('dist/index.html');
 const hallTitle = hallTitles[issue.key] ?? `申椿 · ${issue.char}`;
 for (const route of routes.slice(1)) {
   const label = route === '/manual' ? '申椿诊疗手册 · Sencium Medical Manual' : topicLabels[issue.key];
-  const title = `${label} · ${hallTitle}`;
+  const title = route === '/manual' ? label : `${label} · 申椿 · ${issue.char}`;
   const page = home
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
     .replace(/(<meta property="og:title" content=")[^"]*/, `$1${title}`)
